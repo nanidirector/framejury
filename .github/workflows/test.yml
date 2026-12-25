@@ -26,7 +26,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm test
+      - run: |
+          export MYSQL_SSL=true
+          export MYSQL_CA="$(docker exec ${{ job.services.mysql.id }} cat /var/lib/mysql/ca.pem)"
+          npm test
         env:
           MYSQL_HOST: 127.0.0.1
           MYSQL_USER: framejury
