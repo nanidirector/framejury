@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS accounts (
+ id VARCHAR(36) PRIMARY KEY,
+ email VARCHAR(191) NOT NULL UNIQUE,
+ password_hash VARCHAR(180) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+ token_hash CHAR(64) PRIMARY KEY,
+ account_id VARCHAR(36) NOT NULL,
+ expires_at BIGINT NOT NULL,
+ FOREIGN KEY(account_id) REFERENCES accounts(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS reviews (
+ id VARCHAR(36) PRIMARY KEY,
+ account_id VARCHAR(36) NOT NULL,
+ document MEDIUMTEXT NOT NULL,
+ updated_at BIGINT NOT NULL,
+ FOREIGN KEY(account_id) REFERENCES accounts(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS evidence (
+ review_id VARCHAR(36) NOT NULL,
+ digest CHAR(64) NOT NULL,
+ pixels MEDIUMBLOB NOT NULL,
+ PRIMARY KEY(review_id,digest),
+ FOREIGN KEY(review_id) REFERENCES reviews(id) ON DELETE CASCADE
+);

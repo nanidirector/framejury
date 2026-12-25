@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.data/
+portable/
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite*
+*.pem
+framejury-run/
+captures/
+packets/
+.DS_Store
+coverage/
+test-results/
+playwright-report/

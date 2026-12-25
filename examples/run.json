@@ -1,0 +1,27 @@
+{
+  "repo": "../my-checkout",
+  "page": "index.html",
+  "sizes": ["1000x630"],
+  "review": {
+    "name": "Checkout clarity",
+    "mode": "climb",
+    "brief": "Make the monthly subscription price unambiguous for a first-time buyer.",
+    "locked": "Keep the split layout on wide screens.",
+    "criteria": ["Clarity", "Trust", "Contrast", "Hierarchy"],
+    "budget": 4,
+    "judges": [
+      {
+        "name": "Reviewer 1",
+        "provider": "manual"
+      },
+      {
+        "name": "Reviewer 2",
+        "provider": "manual"
+      },
+      {
+        "name": "Reviewer 3",
+        "provider": "manual"
+      }
+    ]
+  }
+}
